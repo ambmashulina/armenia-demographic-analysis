@@ -45,7 +45,7 @@ def load_and_validate():
 
 def summarize(df):
     work = df.copy()
-    work["age_start"] = work.age_group.str.extract(r"^(\\d+)").astype(int)
+    work["age_start"] = work.age_group.str.extract(r"^(\d+)")[0].astype(int)
     work["age_band"] = np.select(
         [work.age_start < 15, work.age_start < 65],
         ["0-14", "15-64"], default="65+"
