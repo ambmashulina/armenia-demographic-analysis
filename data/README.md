@@ -23,4 +23,5 @@ Columns:
 - `age_group`: five-year ages, upper open-ended 85+.
 - `population`: nonnegative integer count.
 
-The original official PDF should be consulted before scientific publication. The repository provides reproducible code but does not replace independent source verification.
+The extracted official age rows (printed pp. 60–61) are retained in `source_rows.txt` at the repository root. `python verify_source.py` checks all 378 cells and 36 age-row totals. The check passed; the original PDF remains the authoritative source.
+

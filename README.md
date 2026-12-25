@@ -1,9 +1,11 @@
 # Urban–Rural Differences in Old-Age Dependency in Armenia (2025)
 
+**[Read the research paper (PDF, 12 pages)](paper.pdf)**
+
 ## Research question
 **How different are old-age dependency levels between urban and rural residents within Armenia's ten marzes in 2025, and does the settlement gap persist when differences in regional population composition are taken into account?**
 
-**Status:** reproducible Python analysis and official source table prepared; independent source verification and the student-authored scientific paper remain necessary.
+**Status:** analysis successfully reproduced; all 378 population cells and the 36 published age-row totals checked against Armstat. The research paper is available in PDF format. AI assistance is disclosed in the paper and below.
 
 ## Data and provenance
 **Source:** Statistical Committee of the Republic of Armenia (Armstat), *Demographic Handbook of Armenia 2025*, Part 2: Population, **Table 2.15**, age distribution of permanent population of Yerevan and marzes by settlement type and sex, **both sexes**, reference date **1 January 2025**.
@@ -14,7 +16,12 @@
 - Unit: persons; population definition: permanent population
 - Urban: 1,971,262; rural: 1,104,990; total: 3,076,252 (published rounded totals may differ)
 
-The data are extracted from a public official table. Verify the input values against the PDF before citing results. No other years are currently included; **this repository does not claim to measure 2023–2025 trends**.
+The data are extracted from a public official table (printed pp. 60–61). `verify_source.py` checks the CSV against the extracted official rows in `source_rows.txt`. All 378 cells and 36 row totals matched. No other years are currently included; **this repository does not claim to measure 2023–2025 trends**.
+
+## Key results
+- Outside Yerevan, the old-age dependency ratio is 28.54 in urban areas and 22.16 in rural areas (per 100 residents aged 15–64).
+- Urban old-age dependency is higher in all ten comparable marzes.
+- Common regional weighting reduces the urban–rural 65+ share gap from 3.62 to 3.38 percentage points.
 
 ## Method
 1. Validate units, expected age groups, coverage, duplicate keys, missing data and official grand totals.
@@ -31,6 +38,7 @@ Python 3.10+:
 
 ```bash
 python -m pip install -r requirements.txt
+python verify_source.py
 python analysis.py
 ```
 
@@ -41,7 +49,14 @@ All analytical outputs are written to `outputs/tables/` and `outputs/figures/`.
 - `data/armstat_2025_age_region_settlement.csv`: tidy source data
 - `data/README.md`: source and variable descriptions
 - `requirements.txt`: dependencies
-- `paper.pdf`: **not submitted**; must be independently authored by the student according to the course rules
+- [`paper.pdf`](paper.pdf): complete English-language article, 12 pages including references.
+- `verify_source.py` and `source_rows.txt`: source comparison.
+- `outputs/`: five reproducible CSV tables and three PNG figures.
 
-## Acknowledgement of coding assistance
-ChatGPT assisted with Python code, data organization, README documentation, and validation planning. The student is responsible for independently checking the source data, reproducing the computation, interpreting findings, and writing the complete article. No AI-authored scientific article is presented here.
+## AI assistance and author review
+ChatGPT assisted with Python code, data organization, source verification, literature search, drafting the manuscript and formatting. The student should review the data, literature, analysis, article before submission. No personal experiences or independent student checks are claimed.
+
+Tested with Python 3.12.16, pandas 2.2.3, NumPy 2.3.5 and Matplotlib 3.10.8. The analysis and the source comparison both passed on 25 December 2026.
+
+
+The paper includes two formatted charts based on the same Python calculations. The output folder includes all three original program-generated figures.

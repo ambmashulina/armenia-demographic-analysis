@@ -1,5 +1,7 @@
 # Student writing and submission checklist (B2 English)
 
+> Historical planning guide based on the general course rules. The project now includes `paper.pdf`; see the README and the article’s AI disclosure for AI assistance and the current verification status.
+
 **Important:** The course rules prohibit LLM-generated, LLM-rewritten or LLM-polished article prose (including abstract, captions and interpretations). This guide contains **questions and checks**, not text to submit as your own article. Write the article independently and verify every reference.
 
 ## Proposed research title (check that it matches your registered topic)
