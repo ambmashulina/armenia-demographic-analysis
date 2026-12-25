@@ -6,7 +6,7 @@
 **Status:** reproducible Python analysis and official source table prepared; independent source verification and the student-authored scientific paper remain necessary.
 
 ## Data and provenance
-**Source:** Statistical Committee of the Republic of Armenia (Armstat), *Demographic Handbook of Armenia 2025*, Part 2: Population, **Table 2.14**, age distribution of permanent population of Yerevan and marzes by settlement type and sex, **both sexes**, reference date **1 January 2025**.
+**Source:** Statistical Committee of the Republic of Armenia (Armstat), *Demographic Handbook of Armenia 2025*, Part 2: Population, **Table 2.15**, age distribution of permanent population of Yerevan and marzes by settlement type and sex, **both sexes**, reference date **1 January 2025**.
 
 - https://www.armstat.am/file/article/demog_2025_2.pdf
 - Cross-check: https://armstat.am/file/article/population_01_01_25.pdf
