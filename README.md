@@ -54,8 +54,8 @@ All analytical outputs are written to `outputs/tables/` and `outputs/figures/`.
 - `verify_source.py` and `source_rows.txt`: source comparison.
 - `outputs/`: five reproducible CSV tables and three PNG figures.
 
-## AI assistance and author review
-ChatGPT assisted with Python code, data organization, source verification, literature search, drafting the manuscript and formatting. Coding assistance concerned `analysis.py`, `verify_source.py`, and `verify_results.py`; checks were run locally against the extracted source rows and the published numerical tables. The student should review the data, literature, analysis, and article before submission. No personal experiences or independent student checks are claimed.
+## AI assistance
+ChatGPT assisted with Python (`analysis.py`, `verify_source.py`, `verify_results.py`), data organization, source verification, literature search, manuscript drafting and formatting. The code was run locally and the results checked against the Armstat source rows and the published tables.
 
 Tested with Python 3.12.16, pandas 2.2.3, NumPy 2.3.5 and Matplotlib 3.10.8. The analysis, source comparison and published-value checks all passed on 25 December 2026.
 
