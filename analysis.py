@@ -121,14 +121,15 @@ def plot_outputs(pairs, wide):
     plt.rcParams.update({"figure.dpi": 130, "axes.spines.top": False,
                          "axes.spines.right": False})
     FIGURES.mkdir(parents=True, exist_ok=True)
-    by_region = pairs.sort_values("rural_minus_urban")
+    # Reproduce Figure 2 of the paper: paired horizontal bars in Table 3 order.
+    by_region = pairs.sort_values("rural_minus_urban", ascending=False)
     fig, ax = plt.subplots(figsize=(9, 6))
     pos = np.arange(len(by_region))
-    ax.scatter(by_region["Urban"], pos, label="Urban", marker="o")
-    ax.scatter(by_region["Rural"], pos, label="Rural", marker="s")
-    for idx, (_, row) in enumerate(by_region.iterrows()):
-        ax.plot([row["Urban"], row["Rural"]], [idx, idx], color="0.7", zorder=0)
+    ax.barh(pos - 0.18, by_region["Urban"], height=0.36, label="Urban", color="#4472C4")
+    ax.barh(pos + 0.18, by_region["Rural"], height=0.36, label="Rural", color="#ED7D31")
     ax.set_yticks(pos, labels=by_region.index)
+    ax.invert_yaxis()
+    ax.set_xlim(0, 35)
     ax.set_xlabel("People aged 65+ per 100 people aged 15–64")
     ax.set_title("Old-age dependency by settlement type and marz, 2025")
     ax.legend(frameon=False)
@@ -136,13 +137,14 @@ def plot_outputs(pairs, wide):
     fig.savefig(FIGURES / "01_urban_rural_old_age_dependency.png")
     plt.close(fig)
 
-    both = wide.groupby("settlement")[["0-14", "15-64", "65+"]].sum()
+    both = wide.groupby("settlement")[["0-14", "15-64", "65+"]].sum().loc[["Urban", "Rural"]]
     shares = both.div(both.sum(axis=1), axis=0).mul(100)
     fig, ax = plt.subplots(figsize=(7, 4))
-    shares.plot.bar(stacked=True, ax=ax, rot=0)
+    shares.plot.bar(stacked=True, ax=ax, rot=0, color=["#4472C4", "#A5A5A5", "#ED7D31"])
+    ax.set_ylim(0, 100)
     ax.set_title("Population age composition by settlement, 2025")
     ax.set_ylabel("Percent of permanent population")
-    ax.legend(title="Age")
+    ax.legend(title="Age", frameon=False)
     fig.tight_layout()
     fig.savefig(FIGURES / "02_age_composition.png")
     plt.close(fig)
@@ -181,3 +183,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
