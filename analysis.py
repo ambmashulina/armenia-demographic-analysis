@@ -1,6 +1,6 @@
 """Regional urban-rural differences in old-age dependency in Armenia, 2025.
 
-Data: Armstat, Demographic Handbook of Armenia 2025, Part 2, Table 2.14.
+Data: Armstat, Demographic Handbook of Armenia 2025, Part 2, Table 2.15.
 Age distribution of permanent population by region and settlement type.
 Reference date: 1 January 2025. All population counts are persons.
 Run: python analysis.py
@@ -175,9 +175,9 @@ def main():
     plot_outputs(pairs, wide)
     print("All checks passed. Data reference: 1 January 2025.")
     print("National count:", int(df.population.sum()))
-    print("\\nAggregates:\\n", aggregate.to_string(index=False))
-    print("\\nRegional standardization:\\n", standardized.to_string(index=False))
-    print("\\nFiles saved to outputs/tables and outputs/figures")
+    print("\nAggregates:\n", aggregate.to_string(index=False))
+    print("\nRegional standardization:\n", standardized.to_string(index=False))
+    print("\nFiles saved to outputs/tables and outputs/figures")
 
 if __name__ == "__main__":
     main()
