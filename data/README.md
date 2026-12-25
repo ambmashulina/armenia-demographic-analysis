@@ -2,7 +2,7 @@
 
 File: `armstat_2025_age_region_settlement.csv`
 
-Source: Armstat, *Demographic Handbook of Armenia 2025*, Part 2, table 2.14:
+Source: Armstat, *Demographic Handbook of Armenia 2025*, Part 2, table 2.15:
 https://www.armstat.am/file/article/demog_2025_2.pdf
 
 - Reference date: **1 January 2025**.
